@@ -48,7 +48,7 @@ import {
 } from "@/lib/valuation";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/listing/")({
+export const Route = createFileRoute("/listing/$id")({
   loader: ({ params }) => {
     const listing = getListing(params.id);
     if (!listing) throw notFound();
