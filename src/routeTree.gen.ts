@@ -14,7 +14,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as SellRouteImport } from './routes/sell'
-import { Route as ListingRouteImport } from './routes/listing.'
+import { Route as ListingIdRouteImport } from './routes/listing.$id'
 import { Route as OffersIdRouteImport } from './routes/offers.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -42,9 +42,9 @@ const SellRoute = SellRouteImport.update({
   path: '/sell',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ListingRoute = ListingRouteImport.update({
-  id: '/listing/',
-  path: '/listing/',
+const ListingIdRoute = ListingIdRouteImport.update({
+  id: '/listing/$id',
+  path: '/listing/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OffersIdRoute = OffersIdRouteImport.update({
@@ -59,7 +59,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/marketplace': typeof MarketplaceRoute
   '/sell': typeof SellRoute
-  '/listing/': typeof ListingRoute
+  '/listing/$id': typeof ListingIdRoute
   '/offers/$id': typeof OffersIdRoute
 }
 export interface FileRoutesByTo {
@@ -68,7 +68,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/marketplace': typeof MarketplaceRoute
   '/sell': typeof SellRoute
-  '/listing': typeof ListingRoute
+  '/listing/$id': typeof ListingIdRoute
   '/offers/$id': typeof OffersIdRoute
 }
 export interface FileRoutesById {
@@ -78,7 +78,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/marketplace': typeof MarketplaceRoute
   '/sell': typeof SellRoute
-  '/listing/': typeof ListingRoute
+  '/listing/$id': typeof ListingIdRoute
   '/offers/$id': typeof OffersIdRoute
 }
 export interface FileRouteTypes {
@@ -89,7 +89,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/marketplace'
     | '/sell'
-    | '/listing/'
+    | '/listing/$id'
     | '/offers/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -98,7 +98,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/marketplace'
     | '/sell'
-    | '/listing'
+    | '/listing/$id'
     | '/offers/$id'
   id:
     | '__root__'
@@ -107,7 +107,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/marketplace'
     | '/sell'
-    | '/listing/'
+    | '/listing/$id'
     | '/offers/$id'
   fileRoutesById: FileRoutesById
 }
@@ -117,7 +117,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   MarketplaceRoute: typeof MarketplaceRoute
   SellRoute: typeof SellRoute
-  ListingRoute: typeof ListingRoute
+  ListingIdRoute: typeof ListingIdRoute
   OffersIdRoute: typeof OffersIdRoute
 }
 
@@ -158,11 +158,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SellRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/listing/': {
-      id: '/listing/'
-      path: '/listing'
-      fullPath: '/listing/'
-      preLoaderRoute: typeof ListingRouteImport
+    '/listing/$id': {
+      id: '/listing/$id'
+      path: '/listing/$id'
+      fullPath: '/listing/$id'
+      preLoaderRoute: typeof ListingIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/offers/$id': {
@@ -181,7 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   MarketplaceRoute: MarketplaceRoute,
   SellRoute: SellRoute,
-  ListingRoute: ListingRoute,
+  ListingIdRoute: ListingIdRoute,
   OffersIdRoute: OffersIdRoute,
 }
 export const routeTree = rootRouteImport
