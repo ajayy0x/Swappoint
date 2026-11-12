@@ -1,11 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
-/** The Swappoint logo, used exactly as supplied. `onDark` uses the cut-out version for dark backgrounds. */
-export function LogoMark({ className, onDark = false }: { className?: string; onDark?: boolean }) {
+/**
+ * The Swappoint logo, used exactly as supplied.
+ * `full` shows the original file with its white surround; the default is the
+ * clean cut-out (transparent corners) that sits on both white and dark backgrounds.
+ */
+export function LogoMark({ className, full = false }: { className?: string; full?: boolean }) {
   return (
     <img
-      src={onDark ? "/logo-dark.png" : "/logo.png"}
+      src={full ? "/logo.png" : "/logo-dark.png"}
       alt="Swappoint logo"
       width={512}
       height={512}
@@ -18,7 +22,7 @@ export function LogoMark({ className, onDark = false }: { className?: string; on
 export function Logo({ onDark = false, className }: { onDark?: boolean; className?: string }) {
   return (
     <Link to="/" className={cn("flex items-center gap-2.5", className)} aria-label="Swappoint home">
-      <LogoMark onDark={onDark} className="h-10 w-10 drop-shadow-sm" />
+      <LogoMark className="h-10 w-10 drop-shadow-sm" />
       <span
         className={cn(
           "font-display text-xl font-bold tracking-tight",
